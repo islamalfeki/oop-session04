@@ -1,4 +1,8 @@
-﻿namespace oop_session04
+﻿using oop_session04.DeliverySystem.DeliveryCenterClasses;
+using oop_session04.DeliverySystem.Interfaces;
+using oop_session04.DeliverySystem.ShipmentClasses;
+
+namespace oop_session04
 {
     internal class Program
     {
@@ -46,6 +50,80 @@
              *     
              */
 
+            #endregion
+
+            #region Smart Delivery Management System  ( Abstraction · Abstract Classes · Interfaces · Interface Polymorphism )
+            Console.WriteLine("=============================================================");
+            Console.WriteLine("Delivery Center");
+            Console.WriteLine("=============================================================");
+
+            DeliveryCenter center = new DeliveryCenter("Main Center");
+
+
+
+            //  a. Create one StandardShipment. 
+            //  b.Create one ExpressShipment.
+            //  c.Create one InternationalShipment.
+
+            DeliveryAddress addr = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+
+            StandardShipment standard = new StandardShipment("SH001", "Laptop", 3, 80, addr);
+            ExpressShipment express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, addr, 30);
+            InternationalShipment international = new InternationalShipment(
+                "SH003", "Television", 8, 120, addr, "Germany", 100);
+
+            //  d. Add all shipments to the DeliveryCenter. 
+            center.AddShipment(standard);
+            center.AddShipment(express);
+            center.AddShipment(international);
+            //  e. Print all shipment details.
+            center.PrintAllShipments();
+            Console.WriteLine("=============================================================");
+
+            //  f. Print the tracking status of every shipment. 
+            Console.WriteLine();
+            Console.WriteLine("Tracking Status");
+            Console.WriteLine();
+
+            center.PrintTrackingStatuses();
+            Console.WriteLine();
+
+
+            Console.WriteLine("=============================================================");
+            Console.WriteLine();
+            Console.WriteLine("Insurance");
+            Console.WriteLine();
+
+            center.PrintInsuranceCost();
+
+            //  h. Store the shipment objects in an ITrackable[] array and print their tracking statuses.
+
+
+            Console.WriteLine("=============================================================");
+            Console.WriteLine("Interface Polymorphism");
+            Console.WriteLine("=============================================================");
+            Console.WriteLine();
+            ITrackable[] trackables = {standard , express, international};
+            
+
+            foreach(ITrackable t in trackables)
+            {
+                DeliveryReport.PrintShipment(t);
+                Console.WriteLine();
+            }
+
+            // Store the shipment objects in an IInsurable[] array and print their insurance values.
+            Console.WriteLine();
+            Console.WriteLine();
+            IInsurable[] insurables = {standard , express, international};
+
+            foreach (IInsurable i in insurables)
+            {
+                DeliveryReport.PrintInsurance(i);
+                Console.WriteLine();
+            }
+            Console.WriteLine("=============================================================");
+            Console.WriteLine("\nInterface Polymorphism Demonstrated Successfully.");
             #endregion
         }
     }
