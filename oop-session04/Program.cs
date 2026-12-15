@@ -108,7 +108,7 @@ namespace oop_session04
 
             foreach(ITrackable t in trackables)
             {
-                DeliveryReport.PrintShipment(t);
+                Console.WriteLine(t.GetTrackingStatus());
                 Console.WriteLine();
             }
 
@@ -119,7 +119,8 @@ namespace oop_session04
 
             foreach (IInsurable i in insurables)
             {
-                DeliveryReport.PrintInsurance(i);
+                string name = i.GetType().Name.Replace("Shipment", " Shipment");
+                Console.WriteLine($"{name} Insurance : {i.CalculateInsurance():F2} EGP");
                 Console.WriteLine();
             }
             Console.WriteLine("=============================================================");
